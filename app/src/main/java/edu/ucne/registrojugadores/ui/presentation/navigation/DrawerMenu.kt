@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AddReaction
+import androidx.compose.material.icons.filled.Leaderboard
 import androidx.compose.material.icons.filled.Scoreboard
 import androidx.compose.material.icons.filled.SportsEsports
 import androidx.compose.material3.DrawerState
@@ -78,6 +79,13 @@ fun DrawerMenu(
                             isSelected = selectedItem.value == "Tic Tac Toe"
                         ) {
                             handleItemClick(Screen.TicTacToe, it)
+                        }
+                        DrawerItem(
+                            title = "Logros",
+                            icon = Icons.Filled.Leaderboard,
+                            isSelected = selectedItem.value == "Logros"
+                        ) {
+                            handleItemClick(Screen.ListLogrosScreen, it)
                         }
                     }
                 }

@@ -14,6 +14,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
 import edu.ucne.registrojugadores.ui.presentation.jugadores.edit.EditJugadorScreen
 import edu.ucne.registrojugadores.ui.presentation.jugadores.list.ListJugadoresScreen
+import edu.ucne.registrojugadores.ui.presentation.logros.edit.EditLogroScreen
+import edu.ucne.registrojugadores.ui.presentation.logros.list.ListLogroScreen
 import edu.ucne.registrojugadores.ui.presentation.partidas.edit.EditPartidaScreen
 import edu.ucne.registrojugadores.ui.presentation.partidas.list.ListPartidaScreen
 import edu.ucne.registrojugadores.ui.presentation.tictactoe.TicTacToeScreen
@@ -74,7 +76,7 @@ fun NavHostGeneral(
                 // PARTIDAS
                 composable<Screen.ListPartidasScreen> {
                     ListPartidaScreen(
-                        onNavigateToCreate = { nav.navigate(Screen.EditJugadorScreen) },
+                        onNavigateToCreate = { nav.navigate(Screen.EditPartidaScreen(0)) },
                         onDrawer = {
                             scope.launch {
                                 drawerState.open()
@@ -92,6 +94,24 @@ fun NavHostGeneral(
                     )
                 }
 
+                // LOGROS
+                composable<Screen.ListLogrosScreen> {
+                    ListLogroScreen(
+                        onNavigateToCreate = { nav.navigate(Screen.EditLogroScreen(0)) },
+                        onNavigateToEdit = { nav.navigate(Screen.EditLogroScreen(it)) },
+                        onDrawer = {
+                            scope.launch {
+                                drawerState.open()
+                            }
+                        }
+                    )
+                }
+
+                composable<Screen.EditLogroScreen> {
+                    EditLogroScreen(
+                        onNavigateBack = { nav.navigateUp() }
+                    )
+                }
             }
         }
     }

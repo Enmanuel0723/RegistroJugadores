@@ -8,6 +8,7 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import edu.ucne.registrojugadores.data.database.RegistroJugadoresDb
+import edu.ucne.registrojugadores.data.logros.local.LogroDao
 import javax.inject.Singleton
 
 @InstallIn(SingletonComponent::class)
@@ -32,4 +33,9 @@ object AppModule {
     @Singleton
     fun providePartidaDao(registroJugadoresDb: RegistroJugadoresDb) =
         registroJugadoresDb.partidaDao()
+
+    @Provides
+    @Singleton
+    fun provideLogroDao(registroJugadoresDb: RegistroJugadoresDb) =
+        registroJugadoresDb.logroDao()
 }

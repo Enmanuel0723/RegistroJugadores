@@ -4,6 +4,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import edu.ucne.registrojugadores.domain.jugadores.model.Jugador
+import edu.ucne.registrojugadores.domain.jugadores.usecase.GetJugadorUseCase
+import edu.ucne.registrojugadores.domain.jugadores.usecase.ObserveJugadoresUseCase
 import edu.ucne.registrojugadores.domain.partidas.model.Partida
 import edu.ucne.registrojugadores.domain.partidas.usecase.GetPartidaUseCase
 import edu.ucne.registrojugadores.domain.partidas.usecase.UpsertPartidaUseCase
@@ -16,7 +18,8 @@ import java.util.*
 @HiltViewModel
 class EditPartidaViewModel @Inject constructor(
     private val upsertPartidaUseCase: UpsertPartidaUseCase,
-    private val getPartidaUseCase: GetPartidaUseCase
+    private val getPartidaUseCase: GetPartidaUseCase,
+    private val observeJugadores: ObserveJugadoresUseCase,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(EditPartidaUiState())
@@ -53,29 +56,27 @@ class EditPartidaViewModel @Inject constructor(
     }
 
     private fun savePartida() {
-        val currentState = _state.value
-        val jugador1Id = currentState.jugador1?.jugadorId ?: return
-        val jugador2Id = currentState.jugador2?.jugadorId ?: return
-        val ganadorId = currentState.ganador?.jugadorId
-
-        val fecha = SimpleDateFormat("dd-MM-yyyy HH:mm:ss", Locale.getDefault()).format(Date())
-
-        val partida = Partida(
-            partidaId = currentState.partidaId ?: 0,
-            fecha = fecha,
-            jugador1Id = jugador1Id,
-            jugador2Id = jugador2Id,
-            ganadorId = ganadorId,
-            esFinalizada = currentState.esFinalizada
-        )
-
         viewModelScope.launch {
+            val currentState = _state.value
+            val jugador1Id = currentState.jugador1?.jugadorId ?: return@launch
+            val jugador2Id = currentState.jugador2?.jugadorId ?: return@launch
+            val ganadorId = currentState.ganador?.jugadorId
+
+            val fecha = SimpleDateFormat("dd-MM-yyyy HH:mm:ss", Locale.getDefault()).format(Date())
+
+            val partida = Partida(
+                partidaId = currentState.partidaId ?: 0,
+                fecha = fecha,
+                jugador1Id = jugador1Id,
+                jugador2Id = jugador2Id,
+                ganadorId = ganadorId,
+                esFinalizada = currentState.esFinalizada
+            )
             upsertPartidaUseCase(partida)
             _state.update { it.copy(saved = true) }
         }
     }
 
-    private fun getAllPlayers(): List<Jugador> {
-        return listOf()
-    }
+    private suspend fun getAllPlayers(): List<Jugador> =
+        observeJugadores().first()
 }
