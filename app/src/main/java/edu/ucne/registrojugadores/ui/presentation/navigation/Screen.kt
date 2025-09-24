@@ -19,4 +19,10 @@ sealed class Screen
 
     @Serializable
     data class EditPartidaScreen(val partidaId: Int) : Screen()
+
+    @Serializable
+    data object ListLogrosScreen : Screen()
+
+    @Serializable
+    data class EditLogroScreen(val id: Int) : Screen()
 }

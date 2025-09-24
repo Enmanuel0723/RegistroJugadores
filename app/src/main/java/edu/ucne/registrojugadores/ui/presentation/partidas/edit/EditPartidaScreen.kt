@@ -1,6 +1,10 @@
 package edu.ucne.registrojugadores.ui.presentation.partidas.edit
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material.icons.filled.ArrowDropUp
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -108,12 +112,29 @@ fun DropdownJugador(
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Text(label)
         Spacer(modifier = Modifier.height(4.dp))
-        OutlinedButton(onClick = { expanded = true }) {
-            Text(selected?.nombres ?: "Seleccionar jugador")
-        }
+
+        OutlinedTextField(
+            value = selected?.nombres ?: "",
+            onValueChange = { },
+            readOnly = true,
+            label = { Text(label) },
+            trailingIcon = {
+                Icon(
+                    imageVector = if (expanded) Icons.Filled.ArrowDropUp
+                    else Icons.Filled.ArrowDropDown,
+                    contentDescription = null,
+                    modifier = Modifier.clickable { expanded = !expanded }
+                )
+            },
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable { expanded = true }
+        )
+
         DropdownMenu(
             expanded = expanded,
-            onDismissRequest = { expanded = false }
+            onDismissRequest = { expanded = false },
+            modifier = Modifier.fillMaxWidth()
         ) {
             jugadores.forEach { jugador ->
                 DropdownMenuItem(

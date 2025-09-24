@@ -58,14 +58,14 @@ fun ListPartidaBody(
                     )
                 }
                 Text(
-                    text = "Jugadores",
+                    text = "Partidas",
                     fontWeight = FontWeight.Bold,
                     style = MaterialTheme.typography.titleLarge
                 )
             }
         },
     ){ padding ->
-        Box(modifier = Modifier.fillMaxSize()) {
+        Box(modifier = Modifier.padding(padding)) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
